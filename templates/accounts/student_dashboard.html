@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h4 class="fw-bold text-dark">
+            <i class="fas fa-user-graduate text-primary me-2"></i>Student Dashboard
+        </h4>
+        <p class="text-muted">Hello, {{ request.user.get_full_name|default:request.user.username }}! Track your academic progress below.</p>
+    </div>
+</div>
+
+<!-- Stats -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card text-center" style="border-color: #2980b9;">
+            <div class="card-body py-4">
+                <i class="fas fa-star fa-2x text-primary mb-2"></i>
+                <div class="fs-3 fw-bold text-primary">—</div>
+                <div class="text-muted small">Overall Grade</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center" style="border-color: #27ae60;">
+            <div class="card-body py-4">
+                <i class="fas fa-calendar-check fa-2x text-success mb-2"></i>
+                <div class="fs-3 fw-bold text-success">—</div>
+                <div class="text-muted small">Attendance %</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center" style="border-color: #e67e22;">
+            <div class="card-body py-4">
+                <i class="fas fa-book-open fa-2x text-warning mb-2"></i>
+                <div class="fs-3 fw-bold text-warning">4</div>
+                <div class="text-muted small">Subjects</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card text-center" style="border-color: #9b59b6;">
+            <div class="card-body py-4">
+                <i class="fas fa-trophy fa-2x text-secondary mb-2"></i>
+                <div class="fs-3 fw-bold text-secondary">—</div>
+                <div class="text-muted small">Class Rank</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Access -->
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold bg-primary text-white">
+                <i class="fas fa-chart-bar me-2"></i>My Marks
+            </div>
+            <div class="card-body">
+                <p class="text-muted">View your subject-wise marks and performance analysis.</p>
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-eye me-1"></i>View Marks
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header fw-semibold bg-success text-white">
+                <i class="fas fa-calendar-alt me-2"></i>My Attendance
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Check your attendance records and track your presence.</p>
+                <a href="#" class="btn btn-success">
+                    <i class="fas fa-eye me-1"></i>View Attendance
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Info -->
+<div class="card">
+    <div class="card-header fw-semibold bg-light">
+        <i class="fas fa-id-card me-2 text-secondary"></i>My Profile
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="text-muted small">Full Name</div>
+                <div class="fw-semibold">{{ request.user.get_full_name|default:"—" }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small">Username</div>
+                <div class="fw-semibold"><code>{{ request.user.username }}</code></div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small">Email</div>
+                <div class="fw-semibold">{{ request.user.email|default:"—" }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted small">Role</div>
+                <span class="badge bg-primary badge-role">Student</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
